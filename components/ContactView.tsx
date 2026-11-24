@@ -1,0 +1,301 @@
+"use client";
+
+import React, { useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { contactContent } from "@/lib/content";
+import { ArrowUpRight } from "./BrandMark";
+import { CornerBrackets, Eyebrow, PageIntro, SectionHeading } from "./GridMarkers";
+import { MagneticButton } from "./MagneticButton";
+
+export function ContactView() {
+  const searchParams = useSearchParams();
+  const initialInterest = searchParams.get("interest") || "";
+
+  const [subject, setSubject] = useState<string | null>(null);
+  const [status, setStatus] = useState<
+    "idle" | "sending" | "success" | "error"
+  >("idle");
+  const [error, setError] = useState("");
+  const sending = useRef(false);
+
+  const selectedInterest = subject ?? initialInterest;
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (sending.current) return;
+    const form = e.currentTarget;
+    if (!form.reportValidity()) return;
+
+    const data = new FormData(form);
+    if (String(data.get("_gotcha") || "")) return;
+
+    sending.current = true;
+    setStatus("sending");
+    setError("");
+
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 25000);
+
+    try {
+      const response = await fetch(contactContent.formEndpoint, {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" },
+        signal: controller.signal,
+      });
+
+      if (!response.ok) {
+        setStatus("error");
+        setError(
+          response.status === 429
+            ? "Too many attempts. Please wait a little before trying again."
+            : "Your enquiry could not be submitted. Your details are still here. Please try again or email makeasyai@gmail.com."
+        );
+        return;
+      }
+
+      setStatus("success");
+      form.reset();
+      setSubject("");
+    } catch {
+      setStatus("error");
+      setError(
+        "We could not confirm submission. Your details are still here. Please check your connection before trying again, or email makeasyai@gmail.com."
+      );
+    } finally {
+      window.clearTimeout(timeout);
+      sending.current = false;
+    }
+  }
+
+  return (
+    <>
+      <PageIntro
+        label={contactContent.intro.label}
+        title={contactContent.intro.title}
+        accent={contactContent.intro.accent}
+        description={contactContent.intro.description}
+      />
+
+      {/* Contact Form Section — Dark Carbon */}
+      <section className="surface-carbon py-20 md:py-28 border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div data-reveal className="lg:col-span-5 space-y-6">
+            <Eyebrow dark>YOUR IDEA STARTS HERE</Eyebrow>
+            <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.035em] leading-[1.06] text-[#f2f2f2]">
+              What would you
+              <br />
+              like to{" "}
+              <span className="inline-block mt-1 bg-[#ff6320] text-[#111111] px-2.5 py-0.5 rounded-[4px]">
+                make easier?
+              </span>
+            </h2>
+            <p className="text-sm sm:text-base text-[#a8a8a8] leading-relaxed max-w-sm">
+              Ask about a team-built agent, discuss a custom project, or share a
+              question about the fit.
+            </p>
+
+            <div>
+              <a
+                href={`mailto:${contactContent.email}`}
+                className="inline-flex items-center gap-4 border-b border-[#ff6320] pb-2 text-base font-medium text-[#f2f2f2] hover:text-[#ff6320] transition-colors"
+              >
+                <span>{contactContent.email}</span>
+                <ArrowUpRight className="w-4 h-4 text-[#ff6320]" />
+              </a>
+            </div>
+
+            <p className="text-xs text-[#808080] leading-relaxed max-w-xs pt-2">
+              Please don’t send passwords, customer records or confidential
+              documents. We can agree on access and handling later.
+            </p>
+          </div>
+
+          <div
+            data-reveal
+            className="lg:col-span-7 relative rounded-2xl bg-[#161616] border border-white/12 p-7 sm:p-10"
+          >
+            <CornerBrackets dark />
+            <form
+              onSubmit={submit}
+              action={contactContent.formEndpoint}
+              method="POST"
+              aria-busy={status === "sending"}
+              className="space-y-5"
+            >
+              <input
+                type="hidden"
+                name="_subject"
+                value="New makeasyAI website enquiry"
+              />
+              <div
+                style={{
+                  position: "absolute",
+                  left: "-10000px",
+                  width: 1,
+                  height: 1,
+                  overflow: "hidden",
+                }}
+                aria-hidden="true"
+              >
+                <label>
+                  Leave this field empty
+                  <input name="_gotcha" tabIndex={-1} autoComplete="off" />
+                </label>
+              </div>
+
+              <fieldset
+                disabled={status === "sending"}
+                className="space-y-5 border-0 p-0 m-0 min-w-0"
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <label className="block space-y-2">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#c4c4c4]">
+                      Your name *
+                    </span>
+                    <input
+                      name="name"
+                      autoComplete="name"
+                      required
+                      maxLength={100}
+                      className="w-full rounded-lg bg-[#0f0f0f] border border-white/15 px-4 py-3 text-sm text-[#f2f2f2] focus:border-[#ff6320]"
+                    />
+                  </label>
+                  <label className="block space-y-2">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#c4c4c4]">
+                      Email address *
+                    </span>
+                    <input
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      required
+                      maxLength={150}
+                      className="w-full rounded-lg bg-[#0f0f0f] border border-white/15 px-4 py-3 text-sm text-[#f2f2f2] focus:border-[#ff6320]"
+                    />
+                  </label>
+                </div>
+
+                <label className="block space-y-2">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#c4c4c4]">
+                    Company (optional)
+                  </span>
+                  <input
+                    name="company"
+                    maxLength={200}
+                    autoComplete="organization"
+                    className="w-full rounded-lg bg-[#0f0f0f] border border-white/15 px-4 py-3 text-sm text-[#f2f2f2] focus:border-[#ff6320]"
+                  />
+                </label>
+
+                <label className="block space-y-2">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#c4c4c4]">
+                    I’m interested in
+                  </span>
+                  <select
+                    name="interest"
+                    value={selectedInterest}
+                    onChange={(e) => setSubject(e.target.value)}
+                    className="w-full rounded-lg bg-[#0f0f0f] border border-white/15 px-4 py-3 text-sm text-[#f2f2f2] focus:border-[#ff6320]"
+                  >
+                    <option value="">Please select</option>
+                    <option value="Custom AI development">
+                      Custom AI development
+                    </option>
+                    <option value="Make Pulse">Make Pulse</option>
+                    <option value="Make Spark">Make Spark</option>
+                    <option value="Something else">Something else</option>
+                  </select>
+                </label>
+
+                <label className="block space-y-2">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#c4c4c4]">
+                    What would you like to achieve? *
+                  </span>
+                  <textarea
+                    name="requirement"
+                    required
+                    minLength={10}
+                    maxLength={5000}
+                    rows={4}
+                    className="w-full rounded-lg bg-[#0f0f0f] border border-white/15 px-4 py-3 text-sm text-[#f2f2f2] focus:border-[#ff6320]"
+                  />
+                </label>
+
+                <MagneticButton
+                  type="submit"
+                  disabled={status === "sending"}
+                  variant="orange"
+                  size="lg"
+                >
+                  {status === "sending" ? "Sending…" : "Send my enquiry"}
+                </MagneticButton>
+              </fieldset>
+
+              <div aria-live="polite" aria-atomic="true">
+                {status === "success" && (
+                  <p
+                    role="status"
+                    className="p-4 rounded-xl bg-emerald-950/60 border border-emerald-400/30 text-sm text-emerald-200"
+                  >
+                    Thank you! Your enquiry has been submitted successfully.
+                  </p>
+                )}
+              </div>
+
+              {status === "error" && (
+                <p
+                  role="alert"
+                  className="p-4 rounded-xl bg-red-950/60 border border-red-400/30 text-sm text-red-200"
+                >
+                  {error}
+                </p>
+              )}
+
+              <p className="text-[11px] text-[#808080] leading-relaxed">
+                Submitting sends your details to makeasyAI through Formspree,
+                which processes and stores the enquiry and sends us an email
+                notification. Please share only information needed to discuss
+                your project.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* What Happens Next — Light Stone */}
+      <section className="surface-stone py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          <SectionHeading
+            label="WHAT HAPPENS NEXT"
+            title="A conversation first."
+            accent="A commitment after clarity."
+          />
+
+          <div
+            data-stagger-group
+            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+          >
+            {contactContent.nextSteps.map((step) => (
+              <div
+                key={step.num}
+                data-stagger-item
+                className="relative border-t border-black/20 pt-6"
+              >
+                <span className="font-mono text-xs text-[#ff6320] block mb-4">
+                  {step.num}
+                </span>
+                <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#111111] mb-2.5">
+                  {step.title}
+                </h3>
+                <p className="text-sm text-[#4e4e4e] leading-relaxed">
+                  {step.text}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

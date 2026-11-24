@@ -1,0 +1,628 @@
+import releaseArticles from "../content/ai-releases.json";
+
+export type Agent = {
+  id: string;
+  name: string;
+  channel: string;
+  mark: string;
+  description: string;
+  sample: string[];
+  stepDetails: string[];
+  heroDescription: string;
+  workflowHeading: {
+    label: string;
+    title: string;
+    accent: string;
+  };
+  inputPlaceholder: string;
+  ctaLabel: string;
+};
+
+export type ArticleBodySection = {
+  heading: string;
+  text: string;
+};
+
+export type Article = {
+  slug: string;
+  category: string;
+  title: string;
+  intro: string;
+  sourceUrl?: string;
+  videoId?: string;
+  image?: string;
+  dailyGuide?: boolean;
+  addedOn?: string;
+  body: ArticleBodySection[];
+};
+
+export const navItems = [
+  { label: "Home", slug: "home", href: "/" },
+  { label: "Solutions", slug: "solutions", href: "/solutions" },
+  { label: "Our AI Agents", slug: "agents", href: "/agents" },
+  { label: "Our Work", slug: "work", href: "/work" },
+  { label: "AI Updates", slug: "updates", href: "/updates" },
+  { label: "About", slug: "about", href: "/about" },
+  { label: "Contact", slug: "contact", href: "/contact" },
+] as const;
+
+export const agents: Agent[] = [
+  {
+    id: "linkedin",
+    name: "Make Pulse",
+    channel: "LinkedIn",
+    mark: "in",
+    description:
+      "Explore our team-built agent for LinkedIn workflows. Let’s find out how it fits your business.",
+    sample: [
+      "Collect an approved brief",
+      "Prepare a draft for review",
+      "Let an authorized person approve the next step",
+    ],
+    stepDetails: [
+      "Start with the information and context your team has approved.",
+      "Explore what can be prepared for an authorized reviewer.",
+      "Confirm which actions the product supports and which remain manual.",
+    ],
+    heroDescription:
+      "Try the live agent below — enter a topic and get a real LinkedIn post sample in seconds. Then talk to the team about deployment for your business.",
+    workflowHeading: {
+      label: "A WORKFLOW TO DISCUSS",
+      title: "From an approved brief",
+      accent: "to a reviewable next step.",
+    },
+    inputPlaceholder: "e.g. AI trends for financial services",
+    ctaLabel: "Generate LinkedIn post sample",
+  },
+  {
+    id: "instagram",
+    name: "Make Spark",
+    channel: "Instagram",
+    mark: "◎",
+    description:
+      "Discover our team-built Instagram agent and discuss the setup your business needs.",
+    sample: [
+      "Receive a sample enquiry",
+      "Check approved business information",
+      "Draft a reply or hand over to a person",
+    ],
+    stepDetails: [
+      "Identify the customer's request and the information needed.",
+      "Use a controlled source of product or policy information.",
+      "Define when clarification or human involvement is needed.",
+    ],
+    heroDescription:
+      "Try the live agent below — enter a topic and get a real Instagram carousel sample in seconds. Then talk to the team about deployment for your business.",
+    workflowHeading: {
+      label: "A WORKFLOW TO DISCUSS",
+      title: "From an incoming question",
+      accent: "to a clearer next step.",
+    },
+    inputPlaceholder: "e.g. New product launch for a skincare brand",
+    ctaLabel: "Generate Instagram carousel sample",
+  },
+];
+
+const staticArticles: Article[] = [
+  {
+    slug: "evaluating-an-ai-release",
+    category: "PRACTICAL GUIDE",
+    title: "A new AI release. What should your business ask?",
+    intro:
+      "A launch demo tells you what a tool can do in ideal conditions. This guide shows how to test it against your own tasks, check its costs and data requirements, and decide whether it is ready for a small rollout.",
+    body: [
+      {
+        heading: "Start with the job",
+        text: "Before changing a tool, describe the task it needs to improve. Decide what a useful result looks like, what information is available and how your team will check it.",
+      },
+      {
+        heading: "Test the claim in context",
+        text: "A demonstration is a starting point. Try representative examples, unclear requests and missing information. Compare results against your current process before deciding to adopt a tool.",
+      },
+      {
+        heading: "Understand the change",
+        text: "Check access requirements, integration options, data handling and ongoing costs. Decide who owns the rollout and how to return to the previous process if the change does not work.",
+      },
+      {
+        heading: "Try it before switching",
+        text: "For example, give a new support assistant ten questions your team already handles, including a refund request with missing details. Compare its answers against the approved policy and record where it guesses. Set a pass rule before reviewing results, such as requiring every refund case to reach the right reviewer.",
+      },
+    ],
+  },
+  {
+    slug: "connected-workflows",
+    category: "PRACTICAL GUIDE",
+    title: "From a helpful answer to a useful next step.",
+    intro:
+      "An assistant can look up a policy, draft a reply, or hand a request to a colleague. Learn how to map those steps, give each integration only the access it needs, and decide when a person should take over.",
+    body: [
+      {
+        heading: "Map the handoffs",
+        text: "A customer question may lead to a product lookup, a draft response and a request for a team member. Mapping those steps reveals where an assistant could help and where a person needs to decide.",
+      },
+      {
+        heading: "Connect with permission",
+        text: "Give each integration a defined purpose. Decide which information it can read and which changes it can propose or make. Keep consequential actions behind the right approvals.",
+      },
+      {
+        heading: "Keep the boundary clear",
+        text: "Specify the situations the assistant must escalate. Missing information, complaints and requests outside the agreed scope should lead to clarification or human review.",
+      },
+      {
+        heading: "Walk through a handoff",
+        text: "Imagine a customer asks for a replacement but leaves out the order number. The assistant can ask for the missing detail and prepare a draft. A colleague can verify the order and decide whether to authorize the replacement. Test that this handoff happens even when the customer asks for immediate approval.",
+      },
+    ],
+  },
+  {
+    slug: "your-first-ai-project",
+    category: "PRACTICAL GUIDE",
+    title: "Your first AI project starts with one clear problem.",
+    intro:
+      "Start with one repeatable task your team already understands. This guide walks you through choosing a useful outcome, preparing approved examples, and testing a small pilot before expanding it.",
+    body: [
+      {
+        heading: "Choose a repeatable task",
+        text: "Pick one process that your team understands well. Write down what starts it, what information it needs, how it finishes and who is responsible.",
+      },
+      {
+        heading: "Prepare approved examples",
+        text: "Use sanitized examples to explain the desired behaviour. Identify the current source of truth and the person who can approve changes to that information.",
+      },
+      {
+        heading: "Build, test, then expand",
+        text: "Start with a small scope and test real scenarios. Record mistakes, improve the instructions and agree on the next milestone before expanding the system.",
+      },
+      {
+        heading: "Define a pilot you can measure",
+        text: "For a weekly meeting recap, start with two approved transcripts. Ask the assistant to list decisions, owners, and due dates, and flag anything unclear. Compare its draft with a human review before deciding whether to add more meetings or automate distribution.",
+      },
+    ],
+  },
+];
+
+export const articles: Article[] = [
+  ...staticArticles,
+  ...(releaseArticles as Article[]),
+];
+
+export const homeContent = {
+  hero: {
+    eyebrow: "YOUR BUSINESS. AI-POWERED.",
+    title: "Make room",
+    accent: "for what’s next.",
+    description:
+      "Ready-built AI agents. Custom solutions. One team to bring your next idea to life.",
+    primaryCta: "Explore our agents",
+    secondaryCta: "Build something custom",
+    footnoteLead: "Built around real work.",
+    footnoteSub: "Designed to keep people in control.",
+    orbitals: [
+      { id: "linkedin", mark: "in", name: "Make Pulse", tag: "AGENT" },
+      { id: "instagram", mark: "◎", name: "Make Spark", tag: "AGENT" },
+      { id: "custom", mark: "✳", name: "Your business", tag: "CUSTOM AI" },
+    ],
+  },
+  principles: {
+    label: "YOUR GOALS, OUR STARTING POINT",
+    items: [
+      "Ready-built agents",
+      "Custom AI development",
+      "Thoughtful integration",
+    ],
+  },
+  painPoints: {
+    heading: {
+      label: "01 / THE WORK BEHIND THE WORK",
+      title: "Good teams deserve",
+      accent: "less busywork.",
+      description:
+        "Start with the friction you already know. We explore where an agent or a better-connected workflow could help.",
+    },
+    items: [
+      {
+        icon: "↗",
+        title: "The same questions. Again.",
+        text: "Enquiries arrive while your team is already busy. Clear, approved information should be easier to put to work.",
+      },
+      {
+        icon: "⌘",
+        title: "Knowledge in too many places.",
+        text: "Useful answers are spread across documents, messages and systems. Finding the right context takes effort.",
+      },
+      {
+        icon: "⇄",
+        title: "One task. Too many handoffs.",
+        text: "Information is copied between tools, and the next step depends on someone remembering to follow up.",
+      },
+    ],
+  },
+  startingPoints: {
+    heading: {
+      label: "02 / CHOOSE YOUR STARTING POINT",
+      title: "Ready when it fits.",
+      accent: "Custom when it matters.",
+    },
+    custom: {
+      number: "01",
+      pill: "CUSTOM AI DEVELOPMENT",
+      title: "Your challenge. An approach of its own.",
+      text: "Bring a process, an idea or a goal. We’ll assess the information, integrations and human decisions needed to turn it into a practical build.",
+      tags: ["Your process", "Your tools", "Your business rules"],
+      cta: "Explore custom solutions",
+    },
+    ready: {
+      number: "02",
+      pill: "OUR AI AGENTS",
+      title: "Find a starting point we’ve already built.",
+      text: "Meet our LinkedIn and Instagram agents, then explore the fit and deployment options with the team.",
+      cta: "Browse our agents",
+    },
+  },
+  agentSpotlight: {
+    heading: {
+      label: "03 / THE AGENT SPOTLIGHT",
+      title: "A closer look at",
+      accent: "our social agents.",
+      description:
+        "A short introduction here. Dedicated agent pages explain the proposed workflow and the details to confirm before deployment.",
+    },
+    bottomCta: "See the full agent catalogue",
+  },
+  walkthrough: {
+    label: "04 / FOLLOW THE WORK",
+    title: "One enquiry.",
+    accent: "A more useful journey.",
+    text: "An assistant is one part of a business process. The value is in how information, decisions and next steps connect.",
+    cta: "See sample workflows",
+    finePrint: "Illustrative workflow—not a deployed client system.",
+    steps: [
+      {
+        num: "01",
+        title: "A customer asks",
+        text: "The request arrives with a question or an unclear detail.",
+      },
+      {
+        num: "02",
+        title: "Approved knowledge helps",
+        text: "The assistant checks the information it is allowed to use.",
+      },
+      {
+        num: "03",
+        title: "The next step is clear",
+        text: "Answer, ask for clarification, or hand over to a person.",
+      },
+    ],
+    result: "Context stays with the conversation",
+  },
+  delivery: {
+    heading: {
+      label: "05 / FROM IDEA TO DELIVERY",
+      title: "Small, clear steps.",
+      accent: "A shared direction.",
+    },
+    steps: [
+      {
+        num: "01",
+        title: "Understand",
+        text: "Map the goal and the current process.",
+      },
+      {
+        num: "02",
+        title: "Define",
+        text: "Agree on scope, dependencies and acceptance.",
+      },
+      {
+        num: "03",
+        title: "Build & test",
+        text: "Work through realistic scenarios together.",
+      },
+      {
+        num: "04",
+        title: "Hand over",
+        text: "Prepare your team to use the system.",
+      },
+    ],
+  },
+  controls: {
+    label: "06 / PEOPLE STAY IN CONTROL",
+    title: "Useful automation.",
+    accent: "Clear boundaries.",
+    text: "Approvals, access and escalation belong in the design. We discuss what the assistant can do—and when your team should take over—before agreeing the build.",
+    cta: "See our approach to controls",
+    diagram: {
+      start: "A request comes in",
+      question: "Do we have the information and permission to proceed?",
+      yesLabel: "YES",
+      yesAction: "Prepare the next step",
+      noLabel: "UNCLEAR / NEEDS APPROVAL",
+      noAction: "Bring in a person",
+    },
+  },
+  updatesPreview: {
+    heading: {
+      label: "07 / AI NEWS & UPDATES",
+      title: "Stay curious.",
+      accent: "Find a useful perspective.",
+      description:
+        "Explore the editorial direction for our news, trends and practical guides. Read complete sample articles without leaving Makeasy.",
+    },
+    cta: "Explore AI Updates",
+    note: "Original sample articles for design review. Current news sourcing and daily publishing are not connected.",
+  },
+  aboutTeaser: {
+    label: "08 / MAKEASY AI",
+    title: "Curious about the technology.",
+    accent: "Focused on the work.",
+    text: "We’re building an agency for businesses that want practical AI: ready-built agents where they fit, and custom development where the challenge calls for it.",
+    cta: "Get to know Makeasy",
+  },
+  faqs: {
+    heading: {
+      label: "09 / A FEW USEFUL ANSWERS",
+      title: "Before we",
+      accent: "start the conversation.",
+    },
+    items: [
+      {
+        q: "Should I choose an agent or a custom build?",
+        a: "Start with your goal. A team-built agent may provide a useful starting point; a custom build may suit a different process or set of integrations. We’ll assess the fit with you.",
+      },
+      {
+        q: "Do I need to know exactly what to build?",
+        a: "No. Explain the work you want to improve and the outcome you need. We can help identify the questions to resolve before scoping.",
+      },
+      {
+        q: "Can you connect with our existing tools?",
+        a: "We assess available APIs, permissions and platform requirements. We confirm the supported integrations before committing to delivery.",
+      },
+      {
+        q: "How do I get started with an agent?",
+        a: "Use the contact form or start a conversation to discuss fit, pricing and deployment. We will confirm the details and next steps with you.",
+      },
+    ],
+  },
+};
+
+export const solutionsContent = {
+  intro: {
+    label: "SOLUTIONS / CUSTOM AI DEVELOPMENT",
+    title: "Your business doesn’t",
+    accent: "have to fit a template.",
+    description:
+      "We design agents, assistants and connected workflows around a specific business outcome. Feasibility comes first; scope follows the work.",
+  },
+  useCases: [
+    {
+      label: "Customer conversations",
+      problem: "Enquiries need the right information, context and next step.",
+      approach:
+        "A scoped assistant could use approved product and policy information, gather missing details and route exceptions to your team.",
+      needs:
+        "Approved FAQs, product information, channel permissions and handoff rules.",
+    },
+    {
+      label: "Knowledge & documents",
+      problem: "Your team spends time searching for information across documents.",
+      approach:
+        "A focused knowledge assistant could find relevant passages, prepare referenced answers and highlight missing evidence.",
+      needs:
+        "A controlled set of sources, access rules, content owners and realistic test questions.",
+    },
+    {
+      label: "Internal operations",
+      problem:
+        "Requests cross several people and systems before they reach a decision.",
+      approach:
+        "A workflow could collect the required details, prepare a structured request and route it through the agreed approvals.",
+      needs:
+        "The current process, responsible people, system APIs and a clear definition of permitted actions.",
+    },
+    {
+      label: "Research & reporting",
+      problem: "Information needs to become a structured, reviewable draft.",
+      approach:
+        "A research workflow could organize supplied material, surface gaps and prepare a report for an authorized reviewer.",
+      needs:
+        "Source material, reporting templates, evidence requirements and the review process.",
+    },
+  ],
+  standards: [
+    {
+      title: "Access",
+      text: "Decide which sources and systems the assistant can use. Keep permissions tied to its specific purpose.",
+    },
+    {
+      title: "Approval",
+      text: "Identify actions that require a human decision. Define who can approve and how the decision is recorded.",
+    },
+    {
+      title: "Uncertainty",
+      text: "Specify how missing or conflicting information is handled. Ask, clarify or escalate instead of guessing.",
+    },
+    {
+      title: "Verification",
+      text: "Agree on test scenarios, expected outcomes and failure behaviour before accepting a delivery.",
+    },
+  ],
+  scope: [
+    {
+      title: "Bring us the context",
+      items: [
+        "The task and the result you need",
+        "Your current process and tools",
+        "Sanitized examples and approved information",
+        "Access owners, constraints and availability",
+      ],
+    },
+    {
+      title: "Agree on the delivery",
+      items: [
+        "Features, exclusions and dependencies",
+        "Milestones and acceptance scenarios",
+        "Documentation and handover expectations",
+        "Support, ownership and change handling",
+      ],
+    },
+  ],
+};
+
+export const workDemoSets = [
+  {
+    name: "Customer enquiries",
+    title: "Keep the conversation useful.",
+    questions: [
+      "What is this item made of?",
+      "Can you customize this design?",
+      "What will my custom order cost?",
+    ],
+    answers: [
+      "The approved sample catalogue lists sterling silver. Would you like the available sizing details?",
+      "Our team can review the preferred design. I can collect the details for a person to confirm the options.",
+      "A team member needs to review the design before confirming a quote. I can prepare the request for them.",
+    ],
+    rules: [
+      "Use approved information",
+      "Collect context, then hand over",
+      "Never guess a price",
+    ],
+  },
+  {
+    name: "Knowledge & research",
+    title: "An answer needs evidence.",
+    questions: [
+      "Summarize the project notes.",
+      "Which supplier is cheapest?",
+      "Publish the report now.",
+    ],
+    answers: [
+      "Prepare a draft using the supplied notes. Include references to the source material and list the unresolved questions.",
+      "The supplied material has no comparable prices. Ask for the missing evidence before reaching a conclusion.",
+      "Prepare the draft for the authorized reviewer. Publishing needs the agreed approval.",
+    ],
+    rules: [
+      "Ground the draft in sources",
+      "Make missing evidence visible",
+      "Respect the approval boundary",
+    ],
+  },
+  {
+    name: "Internal requests",
+    title: "Make the handoff clearer.",
+    questions: [
+      "I need access to a tool.",
+      "The request has all the details.",
+      "The manager approved it.",
+    ],
+    answers: [
+      "Collect the tool name, business reason and requested permission level before preparing a structured request.",
+      "Route the request to the person authorized to make the decision. Keep it pending until approval is recorded.",
+      "Prepare the permitted next step for IT. Change access only through the agreed authorization process.",
+    ],
+    rules: [
+      "Collect the required context",
+      "Route to the responsible person",
+      "Act only with the right permission",
+    ],
+  },
+];
+
+export const aboutContent = {
+  intro: {
+    label: "ABOUT MAKEASY AI",
+    title: "A practical team.",
+    accent: "An open-minded approach.",
+    description:
+      "Makeasy AI is an emerging agency building custom AI solutions and team-built agents for business needs. We begin with the work people want to make easier.",
+  },
+  story: {
+    label: "WHY WE’RE BUILDING MAKEASY",
+    title: "Useful technology starts",
+    accent: "with a real question.",
+    paragraphs: [
+      "Can this process be clearer? Can this information be easier to use? Can the team spend less time moving a request from one place to another?",
+      "Those are the conversations we want to have. Our offering includes agents built by our team and custom projects defined around each client’s goals, data and systems.",
+      "We bring development, integration and security perspectives into the same discussion. The goal is a shared understanding of what should be built and what it should do.",
+    ],
+  },
+  values: [
+    {
+      num: "01",
+      title: "Listen before proposing",
+      text: "Understand the actual process, the people involved and the result that would be useful.",
+    },
+    {
+      num: "02",
+      title: "Be honest about readiness",
+      text: "Distinguish concepts, demonstrations and deployed work. Confirm capabilities before making commitments.",
+    },
+    {
+      num: "03",
+      title: "Make scope understandable",
+      text: "Write down responsibilities, dependencies, exclusions and acceptance criteria so everyone knows the plan.",
+    },
+    {
+      num: "04",
+      title: "Prepare people to use the result",
+      text: "Treat documentation, training and an agreed support arrangement as part of the delivery conversation.",
+    },
+  ],
+  afterConversation: [
+    {
+      title: "During a project",
+      text: "Agree on milestones and review points. Raise dependencies early, test representative scenarios and keep decisions visible.",
+    },
+    {
+      title: "After handover",
+      text: "Confirm ownership, access, documentation and the support scope. Future improvements and maintenance should have an agreed owner and process.",
+    },
+  ],
+};
+
+export const contactContent = {
+  intro: {
+    label: "CONTACT / START A CONVERSATION",
+    title: "Tell us the challenge.",
+    accent: "Let’s find a starting point.",
+    description:
+      "You don’t need a technical specification to get in touch. A clear description of the work and your desired outcome is enough to begin.",
+  },
+  formEndpoint: "https://formspree.io/f/xvkkdvep",
+  email: "makeasyai@gmail.com",
+  nextSteps: [
+    {
+      num: "01",
+      title: "Review the context",
+      text: "Understand what you need and whether an existing agent or custom build may fit.",
+    },
+    {
+      num: "02",
+      title: "Resolve the questions",
+      text: "Discuss information, integrations, dependencies and the people who need to be involved.",
+    },
+    {
+      num: "03",
+      title: "Agree on the next step",
+      text: "Define scope, approach and commercial terms before making a delivery commitment.",
+    },
+  ],
+};
+
+export const modalCopy = {
+  privacy: {
+    eyebrow: "ABOUT THIS PREVIEW",
+    title: "Your information",
+    primary:
+      "When you submit the contact form, your name, email, optional company, selected interest and message are sent to Formspree for processing and storage, and an email notification is sent to makeasyAI. We use these details to respond to your enquiry. Do not submit sensitive or confidential information. No analytics or payment service is connected. For questions about your enquiry or to request deletion, email makeasyai@gmail.com.",
+    secondary:
+      "Public launch, domain connection, final policies and production security checks are separate implementation tasks.",
+  },
+  terms: {
+    eyebrow: "ABOUT THIS PREVIEW",
+    title: "Website information",
+    primary:
+      "Agent pages are preview listings with specifications and commercial terms pending confirmation. Demos are scripted examples, and articles are original editorial samples. No live agents, checkout or daily news service is connected.",
+    secondary:
+      "Public launch, domain connection, final policies and production security checks are separate implementation tasks.",
+  },
+};

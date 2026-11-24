@@ -1,0 +1,94 @@
+[
+  {
+    "slug": "guide-test-an-ai-workflow",
+    "title": "How to test an AI workflow before rolling it out",
+    "intro": "Build a small evaluation set around the work your team actually does.",
+    "body": [
+      {
+        "heading": "Define a passing result",
+        "text": "Pick one task and write down what a good answer must include. For a support reply, that might mean answering the question, citing the correct policy, and avoiding promises the company cannot keep."
+      },
+      {
+        "heading": "Test the awkward cases",
+        "text": "Include ordinary requests, missing information and requests outside the workflow. Keep the expected outcomes beside the examples so you can compare changes consistently."
+      },
+      {
+        "heading": "Decide when to stop",
+        "text": "If the system repeatedly fails on consequential cases, narrow its role or send those cases for review before expanding the rollout."
+      },
+      {
+        "heading": "Make the test repeatable",
+        "text": "Save the expected answer and the reason it passes beside each example. Rerun the same cases after changing the model or instructions. Track failures by type so you can tell whether a change improved accuracy or simply moved the mistakes elsewhere."
+      }
+    ]
+  },
+  {
+    "slug": "guide-choose-ai-approval-points",
+    "title": "Where to put approvals in an AI workflow",
+    "intro": "Decide which actions can run automatically and which need a person to confirm.",
+    "body": [
+      {
+        "heading": "Separate reading from acting",
+        "text": "Drafting a response and sending it are different actions. Start by giving the system only the access needed to prepare a draft."
+      },
+      {
+        "heading": "Show the reviewer what matters",
+        "text": "Before an action runs, show the proposed change, who it affects and what evidence supports it. Give the reviewer a clear way to reject or edit it."
+      },
+      {
+        "heading": "Plan for mistakes",
+        "text": "Decide who can pause the workflow and how to recover if a wrong action gets through."
+      },
+      {
+        "heading": "Test the approval boundary",
+        "text": "Run one request with complete information, one with a missing detail, and one that exceeds the assistant’s authority. The first can be prepared for review, the second needs clarification, and the third must stay pending until an authorized person decides."
+      }
+    ]
+  },
+  {
+    "slug": "guide-check-ai-source-links",
+    "title": "How to check an AI answer against its sources",
+    "intro": "A source link is a starting point. Check that the linked material supports the specific claim.",
+    "body": [
+      {
+        "heading": "Start with the important claims",
+        "text": "Check dates, numbers and product limitations first. Open the original source and look for the exact scope of each claim."
+      },
+      {
+        "heading": "Keep qualifiers intact",
+        "text": "If a result applies to one model, plan or platform, say so. Avoid turning a narrow example into a general claim."
+      },
+      {
+        "heading": "Leave out unsupported details",
+        "text": "If the evidence does not answer a question, say what is unknown or remove the claim before sharing the answer."
+      },
+      {
+        "heading": "Record what the source actually says",
+        "text": "For each claim that could change a decision, note the source, the supporting passage, and any limits on where it applies. If sources disagree, explain the disagreement and leave the claim unresolved until you have stronger evidence."
+      }
+    ]
+  },
+  {
+    "slug": "guide-prepare-ai-test-data",
+    "title": "Prepare useful test examples without copying customer data",
+    "intro": "Use realistic examples that preserve the shape of the problem without exposing private details.",
+    "body": [
+      {
+        "heading": "Write representative examples",
+        "text": "List the common request types and create fictional examples that cover them. Include a few vague or incomplete requests to check when the system asks for clarification."
+      },
+      {
+        "heading": "Remove unnecessary identifiers",
+        "text": "Use invented names, account IDs and contact details. Keep the business rules that affect the answer."
+      },
+      {
+        "heading": "Record the expected result",
+        "text": "For each example, note what the assistant should answer, decline or hand off. Reuse these examples after changes to compare behavior."
+      },
+      {
+        "heading": "Check the examples before sharing",
+        "text": "Replace names, identifiers, and distinctive details with fictional values while keeping the shape of the task. Include difficult cases such as a missing field or contradictory instructions. Have a colleague check that the examples are safe to share and still test the intended behavior."
+      }
+    ]
+  }
+]

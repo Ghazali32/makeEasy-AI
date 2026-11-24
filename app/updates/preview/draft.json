@@ -1,0 +1,6 @@
+{
+  "title": "Makeasy AI Guide to Gemini API Limits",
+  "summary": "Learn how Gemini API rate limits function across projects and models.",
+  "body": "Gemini API limits can cover requests per minute, input tokens per minute, and requests per day. These limits vary by model and apply per project, rather than per API key. Developers can check their active limits directly in Google AI Studio.",
+  "sourceUrl": "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
