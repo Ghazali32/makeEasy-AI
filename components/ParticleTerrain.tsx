@@ -164,19 +164,24 @@ export function ParticleTerrain() {
         className="absolute inset-0 w-full h-full"
       />
 
-      {/* Core M* Glass Node */}
+      {/* Core Makeasy M Glass Node */}
       <div
         aria-hidden="true"
         className="absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none"
       >
-        <div className="relative w-24 h-28 sm:w-28 sm:h-32 rounded-2xl bg-[#111111]/85 backdrop-blur-md border border-white/20 shadow-[0_24px_60px_rgba(0,0,0,0.35)] flex flex-col items-center justify-center">
-          <div className="relative font-display font-bold text-4xl sm:text-5xl tracking-tighter text-[#f2f2f2] leading-none">
-            M
-            <span className="absolute -top-1.5 -right-3 text-lg text-[#ff6320]">
-              ✳
-            </span>
-          </div>
-          <span className="mt-2 font-mono text-[8px] tracking-[0.18em] text-[#b4b4b4] uppercase">
+        <div className="relative w-24 h-28 sm:w-28 sm:h-32 rounded-2xl bg-[#111111]/90 backdrop-blur-md border border-white/20 shadow-[0_24px_60px_rgba(0,0,0,0.35)] flex flex-col items-center justify-center">
+          <svg
+            viewBox="0 0 48 48"
+            fill="none"
+            className="w-12 h-12 sm:w-14 sm:h-14"
+          >
+            <path
+              d="M11 34V15h7l6 9 6-9h7v19h-7v-9l-6 8-6-8v9Z"
+              fill="#f2f2f2"
+            />
+            <circle cx="37" cy="9.5" r="3.5" fill="#ff6320" />
+          </svg>
+          <span className="mt-1.5 font-mono text-[8px] tracking-[0.18em] text-[#b4b4b4] uppercase">
             makeasy core
           </span>
           <span className="absolute -bottom-1 -right-1 w-2.5 h-2.5 bg-[#ff6320] rounded-xs" />

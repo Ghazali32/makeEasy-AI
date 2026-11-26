@@ -20,25 +20,19 @@ export function CTASection({
         >
           <CornerBrackets size="lg" />
 
-          {/* Oversized faint watermark diamond emblem matching reference CTA */}
+          {/* Oversized faint watermark M emblem matching Makeasy-AI-M.svg */}
           <div
             aria-hidden="true"
             data-parallax
-            className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.06]"
+            className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.07]"
           >
-            <svg viewBox="0 0 200 200" className="w-64 h-64 sm:w-80 sm:h-80">
+            <svg viewBox="0 0 48 48" fill="none" className="w-64 h-64 sm:w-80 sm:h-80">
+              <rect width="48" height="48" rx="13" fill="#111111" />
               <path
-                d="M100 12L188 100L144 144L100 100L144 56"
-                stroke="#ff6320"
-                strokeWidth="24"
-                fill="none"
+                d="M11 34V15h7l6 9 6-9h7v19h-7v-9l-6 8-6-8v9Z"
+                fill="#dcdcdc"
               />
-              <path
-                d="M100 188L12 100L56 56L100 100L56 144"
-                stroke="#111111"
-                strokeWidth="24"
-                fill="none"
-              />
+              <circle cx="37" cy="9.5" r="3.5" fill="#ff6320" />
             </svg>
           </div>
 

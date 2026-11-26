@@ -10,27 +10,28 @@ export function BrandIcon({
 }) {
   return (
     <svg
+      xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 48 48"
       fill="none"
       aria-hidden="true"
       className={className}
     >
-      {/* Architectural rotated diamond frame inspired by reference brand mark */}
-      <path
-        d="M24 4L44 24L34 34L24 24L34 14"
-        stroke="#ff6320"
-        strokeWidth="5.5"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
+      <rect
+        width="48"
+        height="48"
+        rx="13"
+        fill={light ? "#ff6320" : "#111111"}
       />
       <path
-        d="M24 44L4 24L14 14L24 24L14 34"
-        stroke={light ? "#f2f2f2" : "#111111"}
-        strokeWidth="5.5"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
+        d="M11 34V15h7l6 9 6-9h7v19h-7v-9l-6 8-6-8v9Z"
+        fill={light ? "#111111" : "#f2f2f2"}
       />
-      <circle cx="24" cy="24" r="3" fill="#ff6320" />
+      <circle
+        cx="37"
+        cy="9.5"
+        r="3.5"
+        fill={light ? "#f2f2f2" : "#ff6320"}
+      />
     </svg>
   );
 }
@@ -53,8 +54,8 @@ export function BrandLogo({
       <BrandIcon
         light={light}
         className={`${
-          large ? "w-11 h-11 md:w-14 md:h-14" : "w-8 h-8"
-        } transition-transform duration-500 ease-out group-hover:rotate-45`}
+          large ? "w-11 h-11 md:w-14 md:h-14" : "w-8 h-8 md:w-9 md:h-9"
+        } transition-transform duration-300 ease-out group-hover:scale-105`}
       />
       <span
         className={`font-display tracking-[-0.04em] leading-none ${

@@ -18,13 +18,19 @@ export function AboutView() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div data-reveal className="lg:col-span-5">
             <div className="relative max-w-xs mx-auto lg:mx-0 h-80 rounded-[36px] bg-[#1a1a1a] border border-white/15 shadow-[14px_16px_0_#ff6320] flex flex-col items-center justify-center">
-              <div className="relative font-display text-[128px] font-bold leading-none text-[#f2f2f2]">
-                M
-                <span className="absolute -top-3 -right-8 text-6xl text-[#ff6320]">
-                  ✳
-                </span>
-              </div>
-              <small className="font-mono text-[11px] tracking-[0.28em] text-[#a0a0a0] mt-5">
+              <svg
+                viewBox="0 0 48 48"
+                fill="none"
+                aria-hidden="true"
+                className="w-36 h-36"
+              >
+                <path
+                  d="M11 34V15h7l6 9 6-9h7v19h-7v-9l-6 8-6-8v9Z"
+                  fill="#f2f2f2"
+                />
+                <circle cx="37" cy="9.5" r="3.5" fill="#ff6320" />
+              </svg>
+              <small className="font-mono text-[11px] tracking-[0.28em] text-[#a0a0a0] mt-3">
                 MAKEASY AI
               </small>
             </div>
