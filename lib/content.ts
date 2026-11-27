@@ -626,3 +626,184 @@ export const modalCopy = {
       "Public launch, domain connection, final policies and production security checks are separate implementation tasks.",
   },
 };
+
+export const businessInfo = {
+  brandName: "makeasyAI",
+  legalName: "[Legal business name]",
+  address: "[Address, Country]",
+  email: "makeasyai@gmail.com",
+  linkedinUrl: "https://www.linkedin.com",
+  effectiveDate: "[Effective date]",
+};
+
+export const trustSecurityItems = [
+  {
+    key: "access",
+    label: "Least-privilege access to client systems",
+  },
+  {
+    key: "encryption",
+    label: "Encrypted connections",
+  },
+  {
+    key: "no-sale",
+    label: "Client data is never sold",
+  },
+  {
+    key: "human-control",
+    label: "Humans stay in control of approvals and escalation",
+  },
+  {
+    key: "deletion",
+    label: "Data deleted or returned at project end",
+  },
+] as const;
+
+export const privacyPolicyContent = {
+  eyebrow: "LEGAL / PRIVACY POLICY",
+  title: "Privacy Policy",
+  summary:
+    "How makeasyAI collects, uses, stores, and protects information when you visit our website, try our agent demos, or contact our team.",
+  lastUpdated: "[Effective date] (Drafted November 27, 2026)",
+  sections: [
+    {
+      id: "who-we-are",
+      heading: "Who we are",
+      paragraphs: [
+        `This website (makeasyAI.io) is operated by ${businessInfo.legalName}, registered at ${businessInfo.address}.`,
+        `If you have any questions about this Privacy Policy or how we handle your personal information, you can contact us at ${businessInfo.email}.`,
+      ],
+    },
+    {
+      id: "information-we-collect",
+      heading: "Information you provide to us",
+      paragraphs: [
+        "We only collect personal information that you choose to share with us when interacting with the site:",
+      ],
+      bullets: [
+        "Contact form enquiries (/contact): Your name, email address, optional company name, area of interest, your message, and whether you choose to opt in to updates from makeasyAI.",
+        "Live agent demos (/agents/linkedin and /agents/instagram): Your email address, optional business name, topic prompt, and tone selection so we can generate a sample and enforce daily demo rate limits (2 free samples per day).",
+        "Direct email correspondence: Information you send directly to our business email address.",
+      ],
+    },
+    {
+      id: "how-we-use-information",
+      heading: "How we use your information",
+      paragraphs: [
+        "We use the information we collect strictly to operate the website and respond to your requests:",
+      ],
+      bullets: [
+        "To review and respond to your enquiry (typically within 1–2 business days).",
+        "To generate requested Make Pulse or Make Spark sample outputs and manage daily demo usage limits.",
+        "To send occasional makeasyAI updates only if you explicitly tick the optional updates checkbox on the contact form.",
+        "To maintain security, prevent abuse or spam, and ensure core website reliability.",
+      ],
+    },
+    {
+      id: "service-providers",
+      heading: "Third-party processors & infrastructure",
+      paragraphs: [
+        "We do not sell your personal data. We share information only with the infrastructure providers needed to run the features you use:",
+      ],
+      bullets: [
+        "Formspree: Processes and stores contact form submissions and delivers enquiry notifications to our team.",
+        "Make.com webhook & AI demo workflow: Processes live agent demo requests submitted on the Make Pulse and Make Spark pages.",
+        "Hosting & delivery providers: Serve pages securely over HTTPS and maintain availability.",
+      ],
+    },
+    {
+      id: "cookies-and-analytics",
+      heading: "Cookies & consent preferences",
+      paragraphs: [
+        "We separate strictly necessary storage from optional analytics:",
+      ],
+      bullets: [
+        "Necessary storage: Always active to remember your cookie consent choice and keep the website functioning properly.",
+        "Analytics cookies: Off by default. We do not load analytics or non-essential scripts unless you explicitly choose to accept them via the cookie banner or Cookie settings.",
+      ],
+    },
+    {
+      id: "data-security-and-retention",
+      heading: "Security & data retention",
+      paragraphs: [
+        "We apply practical safeguards across our site and client workflows, including least-privilege access to systems and encrypted connections in transit. Please do not submit passwords, financial credentials, or sensitive personal data through the website contact form or demo tools.",
+        "We retain enquiry and demo records only for as long as needed to respond to your request, manage demo limits, or meet legal and operational requirements. Client project data is deleted or returned at project end in accordance with agreed scope.",
+      ],
+    },
+    {
+      id: "your-rights",
+      heading: "Your privacy rights",
+      paragraphs: [
+        "Depending on your location, you may have the right to request access to, correction of, or deletion of the personal information we hold about you, as well as the right to withdraw consent for updates or optional analytics cookies.",
+        `To exercise any of these rights or request deletion of an enquiry, please email ${businessInfo.email}. You can also update or withdraw your cookie preferences at any time using the "Cookie settings" link in the footer.`,
+      ],
+    },
+    {
+      id: "updates-to-policy",
+      heading: "Changes to this policy",
+      paragraphs: [
+        "We may update this Privacy Policy from time to time as our website, services, or legal details change. When we do, we will update the \"Last updated\" date at the top of this page.",
+      ],
+    },
+  ],
+};
+
+export const termsContent = {
+  eyebrow: "LEGAL / TERMS OF SERVICE",
+  title: "Terms of Service",
+  summary:
+    "Terms governing your use of the makeasyAI website, interactive agent demos, and informational guides.",
+  lastUpdated: "[Effective date] (Placeholder — final copy to follow)",
+  sections: [
+    {
+      id: "overview",
+      heading: "Website scope & operator",
+      paragraphs: [
+        `This website is operated by ${businessInfo.legalName} (${businessInfo.address}). Final Terms of Service copy is being prepared for public launch.`,
+        "By accessing this site, you agree to use its pages, interactive demos, and contact forms responsibly and lawfully.",
+      ],
+    },
+    {
+      id: "demos-and-samples",
+      heading: "Interactive demos & informational content",
+      paragraphs: [
+        "Agent listings, concept lab workflows, and live demo outputs are provided to help prospective clients explore capabilities and discuss fit. Specific commercial terms, deliverables, and deployment scopes are agreed separately in writing.",
+      ],
+    },
+    {
+      id: "contact",
+      heading: "Questions",
+      paragraphs: [
+        `For questions regarding these terms or commercial engagements, contact ${businessInfo.email}.`,
+      ],
+    },
+  ],
+};
+
+export const cookiePolicyContent = {
+  eyebrow: "LEGAL / COOKIE POLICY",
+  title: "Cookie Policy",
+  summary:
+    "How makeasyAI uses essential storage and optional analytics cookies, and how you can manage your preferences at any time.",
+  lastUpdated: "[Effective date] (Placeholder — final copy to follow)",
+  sections: [
+    {
+      id: "what-we-use",
+      heading: "How we use cookies and local storage",
+      paragraphs: [
+        "We keep cookie usage minimal. Non-essential scripts and analytics remain disabled by default until you explicitly accept them.",
+      ],
+      bullets: [
+        "Necessary (Always on): Stores your cookie consent decision locally in your browser so we respect your preference on future visits.",
+        "Analytics (Off by default): Optional measurement tools that only load if you select Accept all or enable Analytics in Manage preferences.",
+      ],
+    },
+    {
+      id: "managing-choices",
+      heading: "Changing or withdrawing consent",
+      paragraphs: [
+        "You can review or change your cookie preferences at any time by clicking \"Cookie settings\" in the footer or using the preferences button below.",
+      ],
+    },
+  ],
+};

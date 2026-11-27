@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
+import { ShieldCheck, Lock, Ban, UserCheck, Trash2 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { solutionsContent } from "@/lib/content";
+import { solutionsContent, trustSecurityItems } from "@/lib/content";
 import {
   CornerBrackets,
   Eyebrow,
@@ -10,6 +12,14 @@ import {
   SectionHeading,
 } from "./GridMarkers";
 import { CTASection } from "./CTASection";
+
+const trustIcons = {
+  access: ShieldCheck,
+  encryption: Lock,
+  "no-sale": Ban,
+  "human-control": UserCheck,
+  deletion: Trash2,
+};
 
 export function SolutionsView() {
   const [tab, setTab] = useState(0);
@@ -232,6 +242,48 @@ export function SolutionsView() {
                 </p>
               </article>
             ))}
+          </div>
+
+          {/* Trust and Security 5-Item Block */}
+          <div
+            data-reveal
+            className="mt-10 rounded-2xl bg-[#171717] border border-white/12 p-7 sm:p-9"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-5 border-b border-white/10">
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#ff6320] mb-1.5">
+                  TRUST &amp; SECURITY
+                </div>
+                <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[#f2f2f2]">
+                  How client data and system access are handled.
+                </h3>
+              </div>
+              <Link
+                href="/privacy"
+                className="font-mono text-xs uppercase tracking-[0.14em] text-[#ff6320] underline underline-offset-4 hover:text-white shrink-0"
+              >
+                Read our Privacy Policy →
+              </Link>
+            </div>
+
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              {trustSecurityItems.map((item) => {
+                const Icon = trustIcons[item.key];
+                return (
+                  <li
+                    key={item.key}
+                    className="rounded-xl bg-[#111111] border border-white/10 p-4 flex flex-col gap-3"
+                  >
+                    <span className="w-9 h-9 rounded-lg bg-[#ff6320]/15 border border-[#ff6320]/30 flex items-center justify-center text-[#ff6320]">
+                      <Icon className="w-4 h-4" aria-hidden="true" />
+                    </span>
+                    <span className="text-xs sm:text-sm font-medium text-[#e5e5e5] leading-snug">
+                      {item.label}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
       </section>

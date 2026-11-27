@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ContactView } from "@/components/ContactView";
 
-export const metadata = { title: "Contact Makeasy AI" };
+export const metadata: Metadata = {
+  title: "Contact Makeasy AI",
+  description:
+    "Tell makeasyAI about your workflow challenge or agent interest. We reply within 1–2 business days.",
+};
 
 export default function ContactPage() {
   return (

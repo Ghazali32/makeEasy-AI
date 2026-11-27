@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { contactContent } from "@/lib/content";
 import { ArrowUpRight } from "./BrandMark";
@@ -208,11 +209,19 @@ export function ContactView() {
                   </select>
                 </label>
 
-                <label className="block space-y-2">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#c4c4c4]">
+                <div className="space-y-2">
+                  <label
+                    htmlFor="contact-requirement"
+                    className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#c4c4c4]"
+                  >
                     What would you like to achieve? *
-                  </span>
+                  </label>
+                  <p className="text-xs text-[#9c9c9c]">
+                    Please don&apos;t include passwords or sensitive personal
+                    data in this form.
+                  </p>
                   <textarea
+                    id="contact-requirement"
                     name="requirement"
                     required
                     minLength={10}
@@ -220,16 +229,42 @@ export function ContactView() {
                     rows={4}
                     className="w-full rounded-lg bg-[#0f0f0f] border border-white/15 px-4 py-3 text-sm text-[#f2f2f2] focus:border-[#ff6320]"
                   />
+                </div>
+
+                <label className="flex items-start gap-3 cursor-pointer select-none pt-1">
+                  <input
+                    type="checkbox"
+                    name="updates_opt_in"
+                    value="yes"
+                    defaultChecked={false}
+                    className="mt-0.5 h-4 w-4 rounded border-white/25 bg-[#0f0f0f] accent-[#ff6320]"
+                  />
+                  <span className="text-xs sm:text-sm text-[#c8c8c8]">
+                    Send me updates from makeasyAI.
+                  </span>
                 </label>
 
-                <MagneticButton
-                  type="submit"
-                  disabled={status === "sending"}
-                  variant="orange"
-                  size="lg"
-                >
-                  {status === "sending" ? "Sending…" : "Send my enquiry"}
-                </MagneticButton>
+                <div className="space-y-3 pt-1">
+                  <MagneticButton
+                    type="submit"
+                    disabled={status === "sending"}
+                    variant="orange"
+                    size="lg"
+                  >
+                    {status === "sending" ? "Sending…" : "Send my enquiry"}
+                  </MagneticButton>
+
+                  <p className="text-xs text-[#a4a4a4]">
+                    By submitting, you agree to our{" "}
+                    <Link
+                      href="/privacy"
+                      className="text-[#ff6320] underline underline-offset-4 hover:text-white"
+                    >
+                      Privacy Policy
+                    </Link>
+                    . We reply within 1–2 business days.
+                  </p>
+                </div>
               </fieldset>
 
               <div aria-live="polite" aria-atomic="true">

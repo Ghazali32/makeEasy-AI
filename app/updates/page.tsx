@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { UpdatesView } from "@/components/UpdatesView";
 
-export const metadata = { title: "AI News & Updates" };
+export const metadata: Metadata = {
+  title: "AI News & Updates",
+  description:
+    "AI news, release notes, industry trends, and practical implementation guides from makeasyAI.",
+};
 
 export default function UpdatesPage() {
   return (

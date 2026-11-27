@@ -6,6 +6,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { ModalProvider } from "@/components/ModalProvider";
+import { CookieConsentProvider } from "@/components/CookieConsentProvider";
 import { CustomCursor } from "@/components/CustomCursor";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -35,8 +36,7 @@ export const metadata: Metadata = {
     template: "%s | makeasyAI.io",
   },
   description:
-    "Explore team-built AI agents and custom AI development for your business. Interactive design preview.",
-  robots: { index: false, follow: false },
+    "Explore team-built AI agents and custom AI development for your business.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -52,14 +52,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <ModalProvider>
-          <CustomCursor />
-          <SiteHeader />
-          <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
-            <ScrollMotionProvider>{children}</ScrollMotionProvider>
-          </main>
-          <SiteFooter />
-        </ModalProvider>
+        <CookieConsentProvider>
+          <ModalProvider>
+            <CustomCursor />
+            <SiteHeader />
+            <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+              <ScrollMotionProvider>{children}</ScrollMotionProvider>
+            </main>
+            <SiteFooter />
+          </ModalProvider>
+        </CookieConsentProvider>
       </body>
     </html>
   );

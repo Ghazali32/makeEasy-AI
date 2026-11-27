@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import { AgentsView } from "@/components/AgentsView";
 
-export const metadata = { title: "Our AI Agents" };
+export const metadata: Metadata = {
+  title: "Our AI Agents",
+  description:
+    "Browse team-built AI agents including Make Pulse for LinkedIn and Make Spark for Instagram, or scope a custom build.",
+};
 
 export default function AgentsPage() {
   return <AgentsView />;
